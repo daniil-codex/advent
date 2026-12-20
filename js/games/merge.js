@@ -1,7 +1,7 @@
 function gMerge(day,door){
 var N=4,g=[],moves=0,done=false,hist=null;
 for(var q=0;q<16;q++) g.push(0);
-var s=hud([['m','ходы','0','info'],['t','цель','128','warn']]);
+var s=hud([['m','ходы','0','info'],['t','цель','256','warn']]);
 var b=board();
 var size=fit(4,4,{max:68,reserve:110});
 var gr=mk('div','g-grid');
@@ -60,8 +60,8 @@ if(done) return;
 var before=g.slice();
 if(!slide(g,dx,dy)) return;
 hist=before; moves++; add(); render();
-if(g.indexOf(128)>=0){
-done=true; say('128!','ok');
+if(g.indexOf(256)>=0){
+done=true; say('256!','ok');
 gameTimeout(function(){ finishDay(day,door); },700);
 return;
 }
@@ -79,4 +79,3 @@ else move(0,dy>0?1:-1);
 },{passive:true});
 add(); add(); render(); say('');
 }
-/* 16 — слово */
