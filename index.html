@@ -33,6 +33,16 @@
 <div class="header"><h1>Новогодний Адвент</h1><p>Открывай дверцы и собирай звезды!</p></div>
 <div class="shop-section" id="shopSection">
 <button class="btn warm shop-btn" id="shopBtn">Магазин игрушек</button>
+<div class="shop-panel" id="shopPanel">
+<div class="shop-header">
+<span>Ёлочные игрушки</span>
+<button class="icon-btn close-shop" id="closeShop">×</button>
+</div>
+<div class="shop-tree" id="shopTree"></div>
+<div class="shop-items" id="shopItems"></div>
+<div class="shop-msg" id="shopMsg"></div>
+<button class="btn green" id="shopDone" style="display:none">Готово</button>
+</div>
 </div>
 <div class="calendar-grid" id="grid"></div>
 </div>
@@ -92,18 +102,6 @@
 <script src="js/games/words.js"></script>
 <script src="js/registry.js"></script>
 <script src="js/app.js"></script>
-<div class="shop-page" id="shopPage">
-  <div class="shop-page-inner">
-    <div class="shop-page-header">
-      <h2>Мастерская ёлочных игрушек</h2>
-      <button class="icon-btn shop-close-page" onclick="closeShopPage()">×</button>
-    </div>
-    <div class="shop-tree-big" id="shopTree"></div>
-    <div class="shop-page-stars" id="shopStars"></div>
-    <div class="shop-items" id="shopItems"></div>
-    <div class="shop-msg" id="shopMsg"></div>
-  </div>
-</div>
 <script src="js/shop.js"></script>
 </body>
 <script>
