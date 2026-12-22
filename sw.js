@@ -47,7 +47,8 @@ const ASSETS = [
   './js/games/tetris.js',
   './js/games/window.js',
   './js/games/word.js',
-  './js/games/words.js'
+  './js/games/words.js',
+  './js/shop.js',
 ];
 
 self.addEventListener('install', (e) => {
