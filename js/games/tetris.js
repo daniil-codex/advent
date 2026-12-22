@@ -13,7 +13,7 @@ var grid=[],cur=null,lines=0,dead=false,won=false,tickMs=620,timer=null;
 for(var q=0;q<W*H;q++) grid.push(null);
 var s=hud([['l','линии','0 / 8','ok']]);
 var b=board();
-var cs=fit(W,H,{max:26,gap:2,reserve:56});
+var cs=fit(W,H,{max:26,gap:2,reserve:96});
 var gr=mk('div','g-grid');
 gr.style.gridTemplateColumns='repeat('+W+','+cs+'px)';
 gr.style.gap='2px';
@@ -26,17 +26,22 @@ gr.appendChild(d); cells.push(d);
 }
 var pad=mk('div','g-row g-mt');
 b.appendChild(pad);
-function mkB(t,fn){
-var e=btn(t,'g-sm ghost');
-e.style.cssText='width:50px;height:44px;padding:0;margin:0;font-size:1.2rem';
+function mkB(icon,fn){
+var e=btn('<i class="fa-solid '+icon+'"></i>','g-sm ghost');
+e.style.cssText='width:50px;height:44px;padding:0;margin:0;font-size:1.1rem';
 bind(e,'click',fn);
 return e;
 }
-pad.appendChild(mkB('⟳',function(){ rotate(); }));
-pad.appendChild(mkB('◀',function(){ shift(-1); }));
-pad.appendChild(mkB('▶',function(){ shift(1); }));
-pad.appendChild(mkB('▼',function(){ drop(); }));
-pad.appendChild(mkB('↺',function(){ if(!won) reset(); }));
+pad.appendChild(mkB('fa-rotate-right',function(){ rotate(); }));
+pad.appendChild(mkB('fa-arrow-left',function(){ shift(-1); }));
+pad.appendChild(mkB('fa-arrow-right',function(){ shift(1); }));
+pad.appendChild(mkB('fa-arrow-down',function(){ drop(); }));
+var resetRow=mk('div','g-row g-mt');
+b.appendChild(resetRow);
+var resetB=btn('Начать с начала','g-sm ghost');
+resetB.style.cssText='width:100%;height:40px;padding:0;margin:0;font-size:.85rem';
+bind(resetB,'click',function(){ if(!won) reset(); });
+resetRow.appendChild(resetB);
 function rotateM(m){
 var rows=m.length,cols=m[0].length,out=[];
 for(var x=0;x<cols;x++){
@@ -155,4 +160,3 @@ c.style.boxShadow='inset 0 -3px 0 rgba(0,0,0,.25), 0 0 8px '+cur.c+'66';
 }
 spawn(); restartTick(); say('');
 }
-/* 31 — финал */

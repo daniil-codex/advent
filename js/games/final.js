@@ -23,10 +23,38 @@ clues:[
 {t:'Куранты прямо перед салютом',f:function(p){ return p.chimes===p.salute-1; }},
 {t:'Звезда — сразу после ёлки',f:function(p){ return p.star===p.tree+1; }},
 {t:'Свечи раньше ёлки, но не первыми',f:function(p){ return p.candles<p.tree&&p.candles!==0; }},
-{t:'Гирлянда раньше свечей',f:function(p){ return p.garland<p.candles; }}]}
+{t:'Гирлянда раньше свечей',f:function(p){ return p.garland<p.candles; }}]},
+{items:[
+{id:'sled',icon:'fa-sleigh',color:'#ef4444',label:'Сани'},
+{id:'mail',icon:'fa-envelope',color:'#38bdf8',label:'Письмо'},
+{id:'dress',icon:'fa-shirt',color:'#a78bfa',label:'Костюм'},
+{id:'boots',icon:'fa-shoe-prints',color:'#f59e0b',label:'Сапоги'},
+{id:'bag',icon:'fa-sack-dollar',color:'#10b981',label:'Мешок'},
+{id:'door',icon:'fa-door-open',color:'#ec4899',label:'Выход'}],
+clues:[
+{t:'Сани — не первыми и не последними',f:function(p){ return p.sled>0&&p.sled<5; }},
+{t:'Письмо ровно посередине (3-е)',f:function(p){ return p.mail===2; }},
+{t:'Костюм сразу перед сапогами',f:function(p){ return p.boots===p.dress+1; }},
+{t:'Мешок позже саней, но раньше выхода',f:function(p){ return p.bag>p.sled&&p.bag<p.door; }},
+{t:'Выход — последним',f:function(p){ return p.door===5; }}]},
+{items:[
+{id:'snow',icon:'fa-snowflake',color:'#38bdf8',label:'Снег'},
+{id:'ice',icon:'fa-icicles',color:'#60a5fa',label:'Лёд'},
+{id:'fog',icon:'fa-smog',color:'#94a3b8',label:'Туман'},
+{id:'wind',icon:'fa-wind',color:'#a78bfa',label:'Ветер'},
+{id:'frost',icon:'fa-temperature-low',color:'#22d3ee',label:'Мороз'},
+{id:'blizzard',icon:'fa-wind',color:'#e2e8f0',label:'Вьюга'},
+{id:'thaw',icon:'fa-sun',color:'#fbbf24',label:'Оттепель'}],
+clues:[
+{t:'Оттепель — строго последняя',f:function(p){ return p.thaw===6; }},
+{t:'Вьюга прямо перед оттепелью',f:function(p){ return p.blizzard===p.thaw-1; }},
+{t:'Снег идёт первым',f:function(p){ return p.snow===0; }},
+{t:'Лёд сразу после снега',f:function(p){ return p.ice===p.snow+1; }},
+{t:'Мороз раньше ветра, но после тумана',f:function(p){ return p.frost>p.fog&&p.frost<p.wind; }},
+{t:'Ветер где-то в середине (4-й или 5-й)',f:function(p){ return p.wind===3||p.wind===4; }}]}
 ];
 var round=0;
-var s=hud([['r','раунд','1 / 2','info']]);
+var s=hud([['r','раунд','1 / 4','info']]);
 function boom(host){
 host.style.position='relative';
 for(var i=0;i<14;i++){
@@ -41,7 +69,7 @@ host.appendChild(sp);
 function startRound(){
 clearRound();
 var cfg=ROUNDS[round],order=[],done=false;
-s.set('r',(round+1)+' / 2');
+s.set('r',(round+1)+' / '+ROUNDS.length);
 var b=board();
 var track=mk('div','g-row');
 track.style.gap='6px';
@@ -111,7 +139,7 @@ ic.style.color=good?'#10b981':'#ef4444';
 if(allOk){
 done=true;
 go.style.display='none';
-if(round>=1){
+if(round>=ROUNDS.length-1){
 say('Новый год зажжён!','ok');
 boom(b);
 b.appendChild(mk('div','','<h2 style="color:#fbbf24;font-size:1.4rem;margin:10px 0 4px">С Новым Годом!</h2>'));
