@@ -245,7 +245,6 @@ display:flex; flex-direction:column; align-items:center; overflow-x:hidden;
 .mail-choice.bad { border-color:#ef4444; background:#7f1d1d; }
 .detective-clues { margin:7px auto 10px; line-height:1.5; color:#fbbf24; font-size:clamp(.8rem,3.4vw,.95rem); }
 .detective-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; width:min(100%,350px); margin:0 auto; }
-.detective-item { aspect-ratio:1; min-width:0; padding:0; display:flex; align-items:center; justify-content:center; font-size:clamp(17px,5vw,28px); }
 .detective-item { aspect-ratio:1; min-width:0; border:1px solid #374151; border-radius:10px; background:#111827; color:#f8fafc; font-size:clamp(1.2rem,7vw,2rem); display:flex; align-items:center; justify-content:center; cursor:pointer; touch-action:manipulation; }
 .detective-item.found { background:#064e3b; border-color:#10b981; opacity:.6; }
 .detective-item.miss { background:#7f1d1d; border-color:#ef4444; animation:shake .25s; }
@@ -285,58 +284,81 @@ display:flex; flex-direction:column; align-items:center; overflow-x:hidden;
   .factory-bin b { font-size:.65rem; }
 }
 @media (max-width: 900px) {
-  /* Плотная упаковка: элементы заполняют пустые ячейки справа/снизу */
-  .calendar-grid {
-    grid-auto-flow: row dense;
-  }
-
-  /* 29 и 30 — без принудительных размеров, пусть встают по общим правилам */
+  .calendar-grid { grid-auto-flow: row dense; }
   #grid > .door:nth-child(29),
-  #grid > .door:nth-child(30) {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  /* 31 — растягивается вправо до конца ряда, какой бы ни была ширина */
-  #grid > .door:nth-child(31) {
-    grid-column: auto / -1;
-  }
+  #grid > .door:nth-child(30) { grid-column: auto; grid-row: auto; }
+  #grid > .door:nth-child(31) { grid-column: auto / -1; }
+  #grid > .door:nth-child(31) { grid-column: span 2; }
 }
-@media (max-width: 900px) {
-  /* Растягиваем 30-ю плитку ровно на 2 колонки, чтобы она заполнила дыру рядом с 31 */
-  #grid > .door:nth-child(31) {
-    grid-column: span 2;
-  }
-}
-/* Для экранов 600px и меньше */
 @media (max-width: 600px) {
-  /* 29-я растягивается на 2 колонки, чтобы закрыть дыру справа от себя */
-  #grid > .door:nth-child(29) {
-    grid-column: span 2;
-  }
-  
-  /* 30-я растягивается на всю ширину */
-  #grid > .door:nth-child(30) {
-    grid-column: 1 / -1;
-  }
-  
-  /* 31-я растягивается на всю ширину */
-  #grid > .door:nth-child(31) {
-    grid-column: 1 / -1;
-  }
+  #grid > .door:nth-child(29) { grid-column: span 2; }
+  #grid > .door:nth-child(30) { grid-column: 1 / -1; }
+  #grid > .door:nth-child(31) { grid-column: 1 / -1; }
 }
-/* Для экранов 380px и меньше */
 @media (max-width: 380px) {
-  /* Делаем 2 колонки вместо 3, чтобы большие плитки вставали ровно в ряд */
   .calendar-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-auto-rows: clamp(58px, 18vw, 68px) !important;
     gap: 6px !important;
   }
-
-  /* Плитки 30 и 31 растягиваем на всю ширину (на обе колонки) */
   #grid > .door:nth-child(30),
-  #grid > .door:nth-child(31) {
-    grid-column: 1 / -1 !important;
-  }
+  #grid > .door:nth-child(31) { grid-column: 1 / -1 !important; }
+}
+
+/* Магазин игрушек (один блок, без дублей) */
+.shop-section { margin-bottom: 16px; }
+.shop-btn { width: 100%; position: relative; font-family: inherit; }
+.shop-btn .shop-timer {
+  display: block; font-size: .72rem; font-weight: normal;
+  color: #fef3c7; margin-top: 2px; font-family: inherit;
+}
+.shop-panel {
+  display: none; margin-top: 14px; background: #111827;
+  border: 2px solid #374151; border-radius: 16px; padding: 14px;
+}
+.shop-panel.on { display: block; }
+.shop-header {
+  display: flex; justify-content: space-between; align-items: center;
+  color: #fbbf24; font-weight: bold; margin-bottom: 10px;
+  position: relative; min-height: 30px; font-family: inherit;
+}
+.shop-header .close-shop {
+  position: static; width: 30px; height: 30px;
+  border-radius: 8px; font-size: 1.1rem; font-family: inherit;
+}
+.shop-tree {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; margin-bottom: 12px; padding: 10px;
+  background: radial-gradient(circle at 50% 20%, #064e3b, #0b0f19 80%);
+  border-radius: 12px; min-height: 150px;
+}
+.shop-tree .tree-row { display: flex; gap: 6px; justify-content: center; }
+.shop-tree .tree-item {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #1f2937; border: 1px dashed #4b5563;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; transition: .2s;
+}
+.shop-tree .tree-item.on {
+  background: #064e3b; border: 1px solid #10b981;
+  box-shadow: 0 0 8px rgba(16,185,129,.5);
+}
+.shop-tree .tree-top { font-size: 2rem; line-height: 1; }
+.shop-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.shop-item {
+  background: #1f2937; border: 2px solid #374151; border-radius: 10px;
+  padding: 8px 4px; text-align: center; cursor: pointer;
+  transition: .15s; color: #f8fafc; font-family: inherit;
+}
+.shop-item.unlocked { border-color: #10b981; }
+.shop-item.selected { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.35); }
+.shop-item.locked { opacity: .5; cursor: not-allowed; }
+.shop-item .item-icon { font-size: 1.4rem; display: block; }
+.shop-item .item-cost { font-size: .68rem; color: #fbbf24; display: block; margin-top: 2px; }
+.shop-msg { text-align: center; font-size: .85rem; min-height: 20px; margin-top: 8px; color: #94a3b8; }
+.shop-msg.ok { color: #10b981; }
+.shop-msg.bad { color: #ef4444; }
+@media (max-width: 380px) {
+  .shop-items { grid-template-columns: repeat(3, 1fr); }
+  .shop-tree .tree-item { width: 22px; height: 22px; font-size: .85rem; }
 }

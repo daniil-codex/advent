@@ -31,6 +31,19 @@
 <div class="progress-track"><div class="progress-fill" id="starFill" style="background:linear-gradient(90deg,#fbbf24,#f59e0b);"></div><div class="star-icon" id="starIcon"><i class="fa-solid fa-star"></i></div></div>
 </div>
 <div class="header"><h1>Новогодний Адвент</h1><p>Открывай дверцы и собирай звезды!</p></div>
+<div class="shop-section" id="shopSection">
+<button class="btn warm shop-btn" id="shopBtn">Магазин игрушек</button>
+<div class="shop-panel" id="shopPanel">
+<div class="shop-header">
+<span>Ёлочные игрушки</span>
+<button class="icon-btn close-shop" id="closeShop">×</button>
+</div>
+<div class="shop-tree" id="shopTree"></div>
+<div class="shop-items" id="shopItems"></div>
+<div class="shop-msg" id="shopMsg"></div>
+<button class="btn green" id="shopDone" style="display:none">Готово</button>
+</div>
+</div>
 <div class="calendar-grid" id="grid"></div>
 </div>
 <div class="modal-overlay" id="modalOverlay">
@@ -89,6 +102,7 @@
 <script src="js/games/words.js"></script>
 <script src="js/registry.js"></script>
 <script src="js/app.js"></script>
+<script src="js/shop.js"></script>
 </body>
 <script>
   if ('serviceWorker' in navigator) {
