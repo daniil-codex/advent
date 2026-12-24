@@ -1,4 +1,4 @@
-const CACHE_NAME = 'advent-v2.1';
+const CACHE_NAME = 'advent-v2.4';
 
 const ASSETS = [
   './',
@@ -49,6 +49,7 @@ const ASSETS = [
   './js/games/word.js',
   './js/games/words.js',
   './js/shop.js',
+  './js/gift.js'
 ];
 
 self.addEventListener('install', (e) => {
@@ -73,6 +74,9 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).pathname.endsWith(
+    '/video/Advent_2027.mp4'
+  )) return;
 
   e.respondWith(
     caches.match(e.request).then((cached) => {

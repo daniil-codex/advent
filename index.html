@@ -34,6 +34,11 @@
 <div class="shop-section" id="shopSection">
 <button class="btn warm shop-btn" id="shopBtn">Магазин игрушек</button>
 </div>
+<div class="shop-section" style="display: none;">
+  <button class="btn warm shop-btn" id="giftBtn" disabled>
+    Новогодний подарок
+  </button>
+</div>
 <div class="calendar-grid" id="grid"></div>
 </div>
 <div class="modal-overlay" id="modalOverlay">
@@ -107,6 +112,45 @@
 </div>
 
 <script src="js/shop.js"></script>
+<div class="shop-page" id="giftPage">
+  <div class="shop-page-inner">
+
+    <div class="shop-page-header">
+      <h2>Новогодний подарок</h2>
+      <button class="icon-btn shop-close-page"
+        id="giftClose" aria-label="Закрыть">×</button>
+    </div>
+
+    <h2 style="text-align:center;color:#fbbf24;">
+      С Новым 2027 годом!
+    </h2>
+
+    <video id="giftVideo"
+      controls
+      playsinline
+      preload="none"
+      style="width:100%;max-height:60vh;object-fit:contain;
+      border-radius:16px;background:#000;margin:16px 0;">
+    </video>
+
+    <a class="btn green"
+      style="text-decoration:none;"
+      href="./video/Advent_2027.mp4"
+      download="Advent_2027.mp4">
+      Скачать видео
+    </a>
+
+    <a class="btn"
+      style="text-decoration:none;"
+      href="https://t.me/addstickers/NeonAdvent2027"
+      target="_blank" rel="noopener noreferrer">
+      Получить стикеры в Telegram
+    </a>
+
+  </div>
+</div>
+
+<script src="js/gift.js"></script>
 </body>
 <script>
   if ('serviceWorker' in navigator) {
