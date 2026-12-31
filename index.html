@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Новогодний Адвент 31 День</title>
+<title>Новогодний Адвент</title>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="styles.css">
@@ -33,6 +33,11 @@
 <div class="header"><h1>Новогодний Адвент</h1><p>Открывай дверцы и собирай звезды!</p></div>
 <div class="shop-section" id="shopSection">
 <button class="btn warm shop-btn" id="shopBtn">Магазин игрушек</button>
+</div>
+<div class="shop-section">
+  <button class="btn warm shop-btn" id="bonusBtn" disabled>
+    Тайник Деда Мороза
+  </button>
 </div>
 <div class="shop-section" style="display: none;">
   <button class="btn warm shop-btn" id="giftBtn" disabled>
@@ -76,7 +81,7 @@
 <script src="js/games/match.js"></script>
 <script src="js/games/memory.js"></script>
 <script src="js/games/mail.js"></script>
-<script src="js/games/detective.js"></script>
+<script src="js/games/icebridges.js"></script>
 <script src="js/games/factory.js"></script>
 <script src="js/games/merge.js"></script>
 <script src="js/games/mines.js"></script>
@@ -151,6 +156,42 @@
 </div>
 
 <script src="js/gift.js"></script>
+<div class="shop-page" id="bonusPage">
+  <div class="shop-page-inner">
+
+    <div class="shop-page-header">
+      <h2>Тайник Деда Мороза</h2>
+      <button class="icon-btn shop-close-page"
+        id="bonusClose">×</button>
+    </div>
+
+    <div class="bonus-grid" id="bonusMenu">
+
+      <button class="btn bonus-tile" id="bonusRings">
+        <i class="fa-solid fa-circle-dot"></i>
+        <span>Звёздные кольца</span>
+      </button>
+
+      <button class="btn bonus-tile" id="bonusIce">
+        <i class="fa-solid fa-snowflake"></i>
+        <span>Ледяная ловушка</span>
+      </button>
+
+      <button class="btn bonus-tile" id="bonusSquares">
+        <i class="fa-solid fa-border-all"></i>
+        <span>Снежные квадраты</span>
+      </button>
+
+    </div>
+
+    <div id="bonusGameArea"></div>
+
+  </div>
+</div>
+<script src="js/bonus.js"></script>
+<script src="js/bonus-rings.js"></script>
+<script src="js/bonus-ice.js"></script>
+<script src="js/bonus-squares.js"></script>
 </body>
 <script>
   if ('serviceWorker' in navigator) {

@@ -19,7 +19,8 @@ var SHOP_ITEMS=[
 {id:'ribbon1',icon:'fa-ribbon',color:'#1de08a',cost:28},
 {id:'glasses1',icon:'fa-champagne-glasses',color:'#ffd600',cost:29},
 {id:'mitten1',icon:'fa-mitten',color:'#4dd0ff',cost:30},
-{id:'gifts1',icon:'fa-gifts',color:'#ffffff',cost:31}
+{id:'gifts1',icon:'fa-gifts',color:'#ffffff',cost:31},
+{id:'secretBall',icon:'fa-trophy',color:'#ffd700',cost:33,secret:true}
 ];
 
 var SLOTS=[
@@ -33,7 +34,7 @@ var SLOTS=[
 var UNLOCKED_KEY='adventShopUnlocked';
 var TREE_KEY='adventTreeDecor';
 
-function getStars(){ return earnedStars.length; }
+function getStars(){ return getTotalStars(); }
 function getUnlocked(){
   try{ return JSON.parse(localStorage.getItem(UNLOCKED_KEY))||[]; }catch(e){ return []; }
 }
@@ -91,36 +92,95 @@ window.closeShopPage=closeShopPage;
 
 var selectedItem=null;
 
-function renderShop(){
-  var unlocked=getUnlocked(),stars=getStars();
-  var st=document.getElementById('shopStars');
-  if(st) st.innerHTML='Собрано звёзд: <b>'+stars+' / 31</b>';
-  var items=document.getElementById('shopItems');
-  items.innerHTML='';
-  SHOP_ITEMS.forEach(function(it){
-    var d=document.createElement('button');
-    d.className='shop-item'+(unlocked.indexOf(it.id)>=0?' unlocked':'')+(stars>=it.cost?'':' locked')+(selectedItem===it.id?' selected':'');
-    d.innerHTML='<span class="item-icon" style="color:'+it.color+'"><i class="fa-solid '+it.icon+'"></i></span><span class="item-cost">'+(unlocked.indexOf(it.id)>=0?'открыто':it.cost+' ★')+'</span>';
-    d.onclick=function(){
-      if(unlocked.indexOf(it.id)>=0){
-        selectedItem=it.id;
-        renderShop();
-        showShopMsg('Выбери слот на ёлке','ok');
-        return;
-      }
-      if(stars<it.cost){
-        showShopMsg('Не хватает звёзд!','bad');
-        return;
-      }
-      unlocked.push(it.id);
-      saveUnlocked(unlocked);
-      selectedItem=it.id;
-      renderShop();
-      showShopMsg('Игрушка открыта! Выбери слот на ёлке','ok');
-    };
-    items.appendChild(d);
-  });
-  renderTree();
+function itemIcon(it) {
+    return '<i class="fa-solid '+it.icon+'"></i>';
+}
+
+function renderShop() {
+
+    var unlocked = getUnlocked();
+    var stars = getStars();
+
+    var st = document.getElementById('shopStars');
+
+    if (st) {
+        st.innerHTML = 'Собрано звёзд: <b>'+stars+'</b>';
+    }
+
+    var items = document.getElementById('shopItems');
+
+    items.innerHTML = '';
+
+    SHOP_ITEMS.forEach(function (it) {
+
+        var obtained = unlocked.indexOf(it.id) >= 0;
+        var hidden = it.secret && !obtained;
+
+        var d = document.createElement('button');
+
+        d.className = 'shop-item'
+            + (obtained ? ' unlocked' : '')
+            + (!obtained && stars < it.cost ? ' locked' : '')
+            + (selectedItem === it.id ? ' selected' : '')
+            + (it.secret ? ' secret-item' : '');
+
+        var icon = hidden
+            ? '<span class="secret-question">???</span>'
+            : itemIcon(it);
+
+        var label = obtained
+            ? 'открыто'
+            : it.secret
+                ? 'Получить'
+                : it.cost + ' ★';
+
+        d.innerHTML =
+            '<span class="item-icon" style="color:'+it.color+'">'
+            + icon +
+            '</span><span class="item-cost">'
+            + label +
+            '</span>';
+
+        d.onclick = function () {
+
+            if (obtained) {
+
+                selectedItem = it.id;
+
+                renderShop();
+
+                showShopMsg('Выбери слот на ёлке', 'ok');
+
+                return;
+            }
+
+            if (getStars() < it.cost) {
+
+                showShopMsg('Недостаточно звёзд!', 'bad');
+
+                return;
+            }
+
+            unlocked.push(it.id);
+
+            saveUnlocked(unlocked);
+
+            selectedItem = it.id;
+
+            renderShop();
+
+            showShopMsg(
+                it.secret
+                    ? 'Золотой кубок открыт! Выбери слот на ёлке'
+                    : 'Игрушка открыта! Выбери слот на ёлке',
+                'ok'
+            );
+        };
+
+        items.appendChild(d);
+    });
+
+    renderTree();
 }
 
 function renderTree(){
@@ -199,7 +259,7 @@ function renderTree(){
     if(!it) return;
     var d=document.createElement('div');
     d.style.cssText='position:absolute;left:'+(sp[0]/600*100)+'%;top:'+(sp[1]/760*100)+'%;transform:translate(-50%,-50%);font-size:'+size+'px;line-height:1;color:'+it.color+';pointer-events:none;';
-    d.innerHTML='<i class="fa-solid '+it.icon+'"></i>';
+    d.innerHTML=itemIcon(it);
     wrap.appendChild(d);
   });
 

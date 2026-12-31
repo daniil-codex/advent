@@ -1,4 +1,4 @@
-const CACHE_NAME = 'advent-v2.4';
+const CACHE_NAME = 'advent-v2.6';
 
 const ASSETS = [
   './',
@@ -49,7 +49,11 @@ const ASSETS = [
   './js/games/word.js',
   './js/games/words.js',
   './js/shop.js',
-  './js/gift.js'
+  './js/gift.js',
+  './js/bonus.js',
+  './js/bonus-rings.js',
+  './js/bonus-ice.js',
+  './js/bonus-squares.js',
 ];
 
 self.addEventListener('install', (e) => {

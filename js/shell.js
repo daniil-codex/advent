@@ -74,14 +74,31 @@ if(rulesPanel.classList.contains('on')) rulesPanel.classList.remove('on');
 else showRules();
 });
 rulesBack.addEventListener('click',function(){ rulesPanel.classList.remove('on'); scheduleFit(); });
+function getTotalStars(){
+  var bonus = 0;
+
+  try {
+    var completed = JSON.parse(
+      localStorage.getItem('adventBonus2026') || '[]'
+    );
+
+    if(Array.isArray(completed)){
+      bonus = ['rings', 'ice', 'squares'].filter(function(id){
+        return completed.indexOf(id) >= 0;
+      }).length;
+    }
+  } catch(e){}
+
+  return earnedStars.length + bonus;
+}
 function updateProgress(){
-var po=openedDays.length/31*100, ps=earnedStars.length/31*100;
+var po=openedDays.length/31*100, ps=getTotalStars()/34*100;
 progressFill.style.width=po+'%';
 santaIcon.style.left=clamp(po,2,98)+'%';
 progressText.innerText=openedDays.length+' / 31';
 starFill.style.width=ps+'%';
 starIcon.style.left=clamp(ps,2,98)+'%';
-starText.innerText=earnedStars.length+' / 31';
+starText.innerText=getTotalStars()+' / ?';
 }
 function updateTimer(){
 var n=new Date(), box=document.getElementById('timer');
