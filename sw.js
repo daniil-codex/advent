@@ -1,4 +1,4 @@
-const CACHE_NAME = 'advent-v2.6';
+const CACHE_NAME = 'advent-v5';
 
 const ASSETS = [
   './',
